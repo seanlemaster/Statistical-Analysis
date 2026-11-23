@@ -68,5 +68,81 @@ s <- sd(extract)
 hist(extract)
 
 
+# Exercise 1
+# 1 
+# parameters = 120, probability of success is 0.05
+n=120
+p=0.05
+e=120*0.05   # this is what we expect 
 
+#2
+x=0:30
+prob=dbinom(x, size=n, prob=p)
+plot(x, prob, type="h")
+#Most probable value is 6, which corresponds with the expected value. for a binormal distirbution, most probable values always correspond with the expected value 
+#IF he asks us to find the most probable value without looking at a plot, just do what you did in part 1
+
+#3
+x15=0:15
+exactly=dbinom(x15, size=n, prob=p)
+AtMost=pbinom(x15, size=n, prob=p)
+
+infectoins=data.frame(Infections=x15, Exactly=exactly, AtMost=AtMost)
+infectoins
+# the probability to have at most 3 infections in a month is 0.14
+pbinom(3, size=n, prob=p)
+pbinom(8, size=n, prob=p) - pbinom(4, size=n, prob=p)
+
+#4
+plot(x, prob, type="h")
+abline(v=12, col="red")
+1 - pbinom(11, size=n, prob=p)  # at least 12
+0.0173026*120 # the first number is the solution to above 
+# observing a month like this is very unlikely but not impossible 
+
+#5 
+pnew=0.10
+exactly2=dbinom(x, size=n, prob=pnew)
+
+plot(x, prob, type="h")
+plot(x, exactly2, type="h")
+
+sd1=sqrt(n*p*(1-p))
+sd2=sqrt(n*pnew*(1-pnew))
+#more variabilioty in the distribution with a higher sd 
+
+1 - pbinom(11, size=n, prob=pnew)  # at least 12
+
+
+
+
+## Exercise 2
+
+# 1
+x=seq(40, 250, by=0.5)
+y=dnorm(x, mean=90, sd=10)
+y2=dnorm(x, mean=150, sd=25)
+
+plot(x, y, type="l", col="blue")
+lines(x, y2, col="darkorange")
+#no, you cannot chose a value that distinguishes the two groups in the right way 
+
+#2 
+abline(v=126, col="red")
+1-pnorm(126, mean=90, sd=10) # probability of healthy wrongly classified 
+pnorm(126, mean=150, sd=25)  # probability of unhealthy wrongly classified 
+
+#3
+cut5=qnorm(0.05, mean=150, sd=25)
+# the answer is your new cutoff, means at 108, you will miss at most 5% of people with diabetes. 
+abline(v=108.8787, col="green")
+
+#4 
+# the cost is that we haver a proportoinal false positive higher than before 
+1-pnorm(cut5, mean=90, sd=10)
+fp = 1-pnorm(cut5, mean=90, sd=10) 
+
+#5 
+9000*fp  # the number of people who would be called back wrongly 
+1000*(1-fp)  # correctly tested 
 
