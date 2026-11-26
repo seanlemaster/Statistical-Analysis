@@ -146,3 +146,75 @@ fp = 1-pnorm(cut5, mean=90, sd=10)
 9000*fp  # the number of people who would be called back wrongly 
 1000*(1-fp)  # correctly tested 
 
+
+## Exercise 3
+
+# 1
+stay <- c(1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 9, 10, 11, 13, 15, 18, 24)
+hist(stay, main="Length of stay of 30 patients",
+     xlab="Days")
+
+#2 
+m=mean(stay)
+s=sd(stay)
+quantile(stay, probs= c(0.25, 0.5, 0.75))
+qnorm(c(0.25, 0.5, 0.75), mean=m, sd=s)
+
+#3
+pnorm(0, mean=m, sd=s)
+# this is a prpbability for a phenominom that is impossible. The theoretical model cannot be applied completely to this scenerio 
+
+#4
+sum(stay<14)/length(stay) 
+1-pnorm(14, mean=m, sd=s)  # for theoretical model
+
+#5
+# no, it does taccurately describe the scenerio
+
+
+
+## Exercise 4
+# 1
+#binomial distribution, because it is counted by numbers of success 
+n=190
+p=0.92
+e=n*p
+k=0:190
+prob=dbinom(k, size=n, prob=p)
+plot(k, prob, type="h")
+abline(v=180, col="red")
+
+#2
+1-pbinorm(180, size=n, prob=p)
+
+#3
+1-pbinorm(180, size=195, prob=p)
+# the manager is wrong because they are only considering the probability of getting exactly 195 people showing up, not the probability of more than 180 showing up 
+
+#4
+n_tickets=180:200
+pover=1-pbinom(180, size=n_tickets, prob=p)
+over=data.frame(tickets=n_tickets, p_overbooking=pover)
+view(over)
+
+#5
+n*p
+n*(1-p)
+# the answer is yes 
+mu=n*p
+sigma=sqrt(n*p*(1-p))
+
+1-pnorm(180, mean=mu, sd=sigma)
+# we can approximate 
+
+
+## Exercise 5
+#1
+set.seed(1)
+sim1=rbinom(120, size=20, prob=0.6)
+sim1/20
+
+sim2=rbinom(120, size=200, prob=0.6)
+
+
+
